@@ -1,35 +1,36 @@
 # Market Microstructure Simulator
 
+**Skills:** Python (NumPy, pandas, Plotly) · Streamlit · agent-based modeling · limit order books
+
 **[Live app](https://market-microstructure-simulator-unffozunxgihsalzxtmgau.streamlit.app)**
 
-An agent-based limit order book. Market makers, noise traders and informed traders interact through a price-time priority matching engine, and you can watch how spreads, depth, slippage and price impact respond.
+I built a limit order book from scratch to see how prices actually form. Market makers, noise traders and informed traders send orders into a price-time priority matching engine, and the app shows what happens to spreads, depth, slippage and price impact as you change the mix.
 
-## What You Can Change
+**What you can change:** the number of time steps, how wide market makers quote, how active noise traders are, and how often informed traders show up.
 
-- **Simulation length:** number of time steps
-- **Market maker quote width:** in ticks
-- **Noise trader intensity**
-- **Informed trader arrival probability**
+**What I found**
+- **With balanced flow and no informed traders,** slippage clusters around zero and the spread settles at one tick
+- **Depth builds away from the best bid and ask,** and market makers keep the price anchored
+- **Informed traders are what move the price for good.** Noise trading creates temporary moves that market makers absorb
 
-## What It Shows
+**What the app shows:** mid-price and spread paths, the slippage distribution, price impact by step, a trade blotter, a depth histogram and a Level II book snapshot.
 
-- Mid-price and spread paths
-- Slippage distribution and price impact by step
-- Trade blotter, depth histogram and a Level II book snapshot
-
-## Takeaways
-
-- **With balanced flow and no informed traders,** slippage clusters around zero and spreads settle at the minimum tick
-- **Depth builds away from the inside quote,** and market makers anchor the price
-- **Informed traders** are what create lasting price impact
-
-## Run It
-
+**Run it:**
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-`simulator/` holds the order book, agents and matching engine; `app.py` is the dashboard.
+**Notes:** `simulator/` holds the order book, agents and matching engine. Model design and formulas: [METHODOLOGY.md](METHODOLOGY.md).
 
-Model design, execution formulas and extensions: [METHODOLOGY.md](METHODOLOGY.md)
+## Pipeline
+
+```mermaid
+flowchart LR
+    S0["Agents<br/>makers, noise, informed"]
+    S1["Order flow"]
+    S2["Matching engine<br/>price-time priority"]
+    S3["Order book state"]
+    S4["Metrics and<br/>Streamlit app"]
+    S0 --> S1 --> S2 --> S3 --> S4
+```

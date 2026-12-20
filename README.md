@@ -1,8 +1,6 @@
 # Market Microstructure Simulator
 
-**Skills:** Python (NumPy, pandas, Plotly) · Streamlit · agent-based modeling · limit order books
-
-**Keywords:** Market microstructure · Order book · Trading · Simulation · Liquidity
+**Skills:** Python (NumPy, pandas, Plotly) · Streamlit · agent-based modeling · limit order books · market microstructure · trading · simulation
 
 **[Live app](https://market-microstructure-simulator-unffozunxgihsalzxtmgau.streamlit.app)**
 

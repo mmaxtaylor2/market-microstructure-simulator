@@ -2,6 +2,8 @@
 
 **Skills:** Python (NumPy, pandas, Plotly) · Streamlit · agent-based modeling · limit order books
 
+**Keywords:** Market microstructure · Order book · Trading · Simulation · Liquidity
+
 **[Live app](https://market-microstructure-simulator-unffozunxgihsalzxtmgau.streamlit.app)**
 
 I built a limit order book from scratch to see how prices actually form. Market makers, noise traders and informed traders send orders into a price-time priority matching engine, and the app shows what happens to spreads, depth, slippage and price impact as you change the mix.
